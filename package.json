@@ -1,0 +1,11 @@
+{
+  "name": "equilibrio-diario",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": {
+    "@netlify/blobs": "11.1.12",
+    "@netlify/identity": "2.0.1"
+  }
+}

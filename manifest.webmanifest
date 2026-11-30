@@ -1,0 +1,9 @@
+{
+  "name": "Equilibrio - Diario personale",
+  "short_name": "Equilibrio",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f8f6",
+  "theme_color": "#173b35",
+  "icons": []
+}
