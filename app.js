@@ -1,6 +1,7 @@
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 const KEY = 'equilibrio-v1';
+const recoveryToken = new URLSearchParams(location.hash.slice(1)).get('recovery_token');
 let session = null, selectedFood = null, waterTimer = null, fastTicker = null, cloudQueue = Promise.resolve();
 let state = loadState();
 function blankState(){return {profile:{first:'',last:'',age:'',height:'',weight:'',goal:''},foods:[],logs:{},settings:{waterInterval:60,fastHours:14,eatingStart:'10:00'},fastStarted:null};}
@@ -40,5 +41,34 @@ function setIdentityUser(user,clearLocal=false){session=user?{id:user.id,email:u
 function setupIdentity(){const identity=window.netlifyIdentity;if(!identity){$('#cloudStatus').textContent='Accesso online disponibile dopo la pubblicazione del sito su Netlify e l’attivazione di Identity.';return}const recoveryFlow=new URLSearchParams(location.hash.slice(1)).has('recovery_token');identity.setLocale('it');identity.on('init',user=>setIdentityUser(user));identity.on('login',user=>{setIdentityUser(user);if(!recoveryFlow)identity.close()});identity.on('logout',()=>setIdentityUser(null,true));identity.on('error',e=>toast(e.message||'Errore di accesso'));const current=identity.currentUser();if(current)setIdentityUser(current)}
 function openIdentity(){if(!window.netlifyIdentity){toast('Pubblica prima il sito su Netlify');return}window.netlifyIdentity.open()}
 $('#accountButton').onclick=$('#accountButton2').onclick=openIdentity;$('#logoutButton').onclick=()=>window.netlifyIdentity?.logout();$('#deleteLocal').onclick=()=>{if(confirm('Eliminare la copia locale su questo dispositivo? Il diario cloud nel tuo account Netlify non verrà eliminato.')){localStorage.removeItem(KEY);state=blankState();render();toast('Copia locale eliminata')}};
-setupIdentity();render();
+render();
+if(recoveryToken){
+  document.body.classList.add('recovery-mode');
+  $('#passwordRecovery').classList.remove('hidden');
+  $('#recoveryForm').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const password=$('#newPassword').value,confirmation=$('#confirmPassword').value,status=$('#recoveryStatus'),button=$('#saveNewPassword');
+    if(password!==confirmation){status.textContent='Le due password non coincidono.';$('#confirmPassword').focus();return}
+    if(password.length<8){status.textContent='La password deve contenere almeno 8 caratteri.';return}
+    button.disabled=true;status.textContent='Aggiornamento della password in corso…';
+    try{
+      const {recoverPassword}=await import('./identity-recovery.js');
+      await recoverPassword(recoveryToken,password);
+      history.replaceState(null,'',location.pathname+location.search);
+      $('#recoveryForm').classList.add('hidden');
+      status.textContent='Password aggiornata. Ora puoi accedere all’app con la nuova password.';
+      $('#backToLogin').classList.remove('hidden');
+    }catch(error){
+      status.textContent=error?.message||'Non è stato possibile aggiornare la password. Richiedi una nuova email di recupero e usa il link più recente.';
+      button.disabled=false;
+    }
+  });
+  $('#backToLogin').onclick=()=>location.reload();
+}else{
+  const widget=document.createElement('script');
+  widget.src='https://identity.netlify.com/v1/netlify-identity-widget.js';
+  widget.onload=setupIdentity;
+  widget.onerror=()=>{$('#cloudStatus').textContent='Servizio di accesso non disponibile. Ricarica la pagina e riprova.'};
+  document.head.append(widget);
+}
 $('#dismissWelcome').onclick=()=>{localStorage.setItem('equilibrio-welcome-dismissed','1');$('#welcome').classList.add('hidden')};

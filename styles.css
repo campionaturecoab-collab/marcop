@@ -3,3 +3,12 @@
 .welcome{position:relative;display:flex;gap:18px;align-items:flex-start;padding:23px 26px;margin:0 0 24px;border-radius:16px;background:linear-gradient(115deg,#e3f1eb 0%,#f3f7ed 100%);border:1px solid #d8e9df;box-shadow:var(--shadow)}.welcome-mark{width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:#fff;color:var(--green2);display:grid;place-items:center;font-size:25px;box-shadow:0 3px 12px #1b584f12}.welcome-copy{flex:1}.step-label{font-size:9px;letter-spacing:1.4px;font-weight:700;color:var(--green2)}.welcome h2{margin:5px 0;font-size:20px;color:#193b34}.welcome p{font-size:12px;color:#63766e;line-height:1.5;margin:0 0 14px}.welcome-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.welcome-actions button{font-size:11px;padding:9px 12px}.welcome-link{background:none;border:0;color:var(--green2);font:600 11px 'DM Sans',Arial,sans-serif;padding:8px;cursor:pointer}.dismiss-welcome{position:absolute;right:10px;top:8px;border:0;background:transparent;color:#7b9287;font-size:21px;cursor:pointer}.guide-button{display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:var(--green);font-size:13px;font-weight:700;border:1px solid #dce9e2;background:#f4f8f4;border-radius:10px;padding:13px 15px;margin:14px 0}.guide-button span{font-size:17px}.connect-fields{background:#fafcfb;border:1px solid #edf1ee;border-radius:10px;padding:2px 14px 12px;margin-top:16px}.cloud-card .inline-actions{margin-top:12px}
 @media(max-width:700px){.welcome{padding:18px 16px;gap:11px}.welcome-mark{width:34px;height:34px;flex-basis:34px;font-size:20px}.welcome h2{font-size:17px}.welcome-actions{align-items:stretch;flex-direction:column}.welcome-actions button{width:100%;text-align:left}.welcome-link{align-self:flex-start}.connect-fields{padding:2px 10px 10px}}
 
+.recovery-mode{min-height:100vh;background:var(--paper,#f4f7f5)}
+.recovery-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:rgba(15,35,32,.48)}
+.recovery-card{width:min(100%,480px);padding:32px;border:1px solid var(--line,#dfe7e3);border-radius:24px;background:#fff;box-shadow:0 24px 80px rgba(20,45,38,.22)}
+.recovery-card>.brand{display:inline-block;margin-bottom:26px;font-size:1.2rem}
+.recovery-card h1{margin:.35rem 0 .65rem;font-size:clamp(1.7rem,5vw,2.2rem)}
+.recovery-card .sub{margin:0 0 22px}
+.recovery-card input{width:100%;margin:7px 0 17px}
+.recovery-card .hint{min-height:1.4em}
+@media(max-width:520px){.recovery-overlay{padding:16px}.recovery-card{padding:25px 20px;border-radius:20px}}

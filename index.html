@@ -8,7 +8,6 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./tiles.css">
-  <script defer src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
   <script defer src="./app.js"></script>
 </head>
 <body>
@@ -40,4 +39,21 @@
   <dialog id="foodDialog"><form method="dialog" class="dialog-content"><button class="x-close" aria-label="Chiudi">×</button><p class="eyebrow">DIARIO ALIMENTARE</p><h2>Aggiungi alimento</h2><div id="selectedFoodInfo" class="selected-food"></div><label class="field-label" for="portion">Quantità (g o ml)</label><input id="portion" type="number" min="1" step="1" value="100"><label class="field-label" for="mealType">Pasto</label><select id="mealType"><option>Colazione</option><option>Pranzo</option><option>Spuntino</option><option>Cena</option><option>Altro</option></select><button class="primary full" id="confirmFood" type="button">Aggiungi al diario</button></form></dialog>
   <dialog id="manualDialog"><form method="dialog" class="dialog-content"><button class="x-close" aria-label="Chiudi">×</button><p class="eyebrow">ALIMENTO PERSONALIZZATO</p><h2>Inserisci i valori per 100 g/ml</h2><label class="field-label">Nome alimento<input id="mName" required placeholder="es. Proteine whey, gusto vaniglia"></label><div class="nutrient-grid"><label>kcal<input id="mKcal" type="number" min="0" step="0.1"></label><label>Proteine (g)<input id="mProtein" type="number" min="0" step="0.1"></label><label>Carboidrati (g)<input id="mCarbs" type="number" min="0" step="0.1"></label><label>Grassi (g)<input id="mFat" type="number" min="0" step="0.1"></label><label>Fibre (g)<input id="mFiber" type="number" min="0" step="0.1"></label><label>Sale (g)<input id="mSalt" type="number" min="0" step="0.01"></label></div><button class="primary full" id="saveManual" type="button">Salva alimento</button></form></dialog>
   <div id="toast" role="status" class="toast"></div>
+  <div id="passwordRecovery" class="recovery-overlay hidden">
+    <section class="recovery-card" role="dialog" aria-modal="true" aria-labelledby="recoveryTitle">
+      <a class="brand" href="#">equilibrio<span>.</span></a>
+      <p class="eyebrow">RECUPERO ACCOUNT</p>
+      <h1 id="recoveryTitle">Scegli una nuova password</h1>
+      <p class="sub">Inserisci e conferma la password che userai per accedere all’app.</p>
+      <form id="recoveryForm">
+        <label class="field-label" for="newPassword">Nuova password</label>
+        <input id="newPassword" type="password" autocomplete="new-password" minlength="8" required>
+        <label class="field-label" for="confirmPassword">Conferma password</label>
+        <input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+        <button id="saveNewPassword" class="primary full" type="submit">Salva la nuova password</button>
+      </form>
+      <p id="recoveryStatus" class="hint" role="status" aria-live="polite"></p>
+      <button id="backToLogin" class="secondary full hidden" type="button">Vai all’accesso</button>
+    </section>
+  </div>
 </body></html>
