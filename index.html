@@ -7,6 +7,7 @@
   <title>Equilibrio - diario personale</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./tiles.css">
   <script defer src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
   <script defer src="./app.js"></script>
 </head>
@@ -16,7 +17,12 @@
     <section class="hero"><div><p class="eyebrow">IL TUO SPAZIO PERSONALE</p><h1>Un passo alla volta.</h1><p class="sub">Registra i pasti, osserva le tue abitudini e scegli un ritmo sostenibile.</p></div><div class="date-box"><label for="logDate">Giornata</label><input type="date" id="logDate"></div></section>
     <div class="notice"><strong>Promemoria salute</strong><span>Questo diario non prescrive diete. Verifica obiettivi calorici e digiuno con il medico o un dietista; non usare il timer per digiuni prolungati o per compensare i pasti.</span></div>
     <section class="welcome" id="welcome"><div class="welcome-mark">✳</div><div class="welcome-copy"><span class="step-label">BENVENUTO · PARTI DA QUI</span><h2>Mettiamo tutto in ordine, con calma.</h2><p>Completa il profilo, aggiungi il primo alimento e scegli se salvare i dati online.</p><div class="welcome-actions"><button class="primary" data-go="profilo">1 · Completa il profilo</button><button class="secondary" data-go="alimenti">2 · Aggiungi un alimento</button><button class="welcome-link" data-go="profilo">3 · Configura il salvataggio online →</button></div></div><button id="dismissWelcome" class="dismiss-welcome" aria-label="Nascondi suggerimenti">×</button></section>
-    <nav class="tabs"><button class="tab active" data-view="oggi">Il mio diario</button><button class="tab" data-view="alimenti">Alimenti</button><button class="tab" data-view="ritmo">Abitudini</button><button class="tab" data-view="profilo">Il mio profilo</button></nav>
+    <nav class="tiles" aria-label="Sezioni principali">
+      <button class="tile tab active" data-view="oggi" aria-controls="view-oggi" aria-current="page"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-11 4h3m-3 3h7"/></svg></span><span class="tile-copy"><b>Il mio diario</b><small>Pasti e riepilogo</small></span><span class="tile-arrow" aria-hidden="true">↗</span></button>
+      <button class="tile tab" data-view="alimenti" aria-controls="view-alimenti"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.2-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.8-7 10-7 10Z"/><path d="M12 7c0-2 1.4-3.5 3.5-4"/></svg></span><span class="tile-copy"><b>Alimenti</b><small>Cerca e gestisci</small></span><span class="tile-arrow" aria-hidden="true">↗</span></button>
+      <button class="tile tab" data-view="ritmo" aria-controls="view-ritmo"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span><span class="tile-copy"><b>Abitudini</b><small>Timer e promemoria</small></span><span class="tile-arrow" aria-hidden="true">↗</span></button>
+      <button class="tile tab" data-view="profilo" aria-controls="view-profilo"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><span class="tile-copy"><b>Il mio profilo</b><small>Dati e sincronizzazione</small></span><span class="tile-arrow" aria-hidden="true">↗</span></button>
+    </nav>
     <section class="view active" id="view-oggi">
       <div class="grid summary-grid">
         <article class="card calories"><div class="card-title"><span>Energia registrata</span><span class="badge">OGGI</span></div><div class="big-number"><span id="caloriesNow">0</span><small>kcal</small></div><div class="progress"><i id="calorieProgress"></i></div><div class="under"><span>Obiettivo personale: <b id="calorieGoalText">non impostato</b></span><button class="text-button" data-go="profilo">Modifica</button></div></article>
